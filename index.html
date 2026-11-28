@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}ALL IN ONE | Order Food Online{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">WELCOME TO ALL IN ONE</p>
+
+        <h1>
+            Delicious Food.
+            <br>
+            <em>Delivered Fresh.</em>
+        </h1>
+
+        <p class="hero-description">
+            Your favourite food is just one click away!
+            Order now from ALL IN ONE, Kagal.
+        </p>
+
+        <a class="button hero-button" href="#menu">
+            Explore Food Menu →
+        </a>
+
+        <div class="hero-features">
+            <span>✓ Fresh Food</span>
+            <span>✓ Best Taste</span>
+            <span>✓ Home Delivery</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-food-circle">
+            <span>🍔</span>
+            <span>🍕</span>
+            <span>🍟</span>
+        </div>
+        <div class="hero-food-label">
+            <strong>ALL IN ONE</strong>
+            <small>Happiness on every plate!</small>
+        </div>
+    </div>
+</section>
+
+<!-- MENU SECTION -->
+<section id="menu" class="menu-section">
+
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">TASTY FOOD FOR EVERYONE</p>
+            <h2>Explore Our Menu 🍽️</h2>
+            <p class="muted">Find your favourite food and order today.</p>
+        </div>
+
+        <span class="menu-count">
+            {{ items|length }} Food Items
+        </span>
+    </div>
+
+    <!-- FOOD GRID -->
+    <div class="food-grid">
+
+        {% for item in items %}
+        {% set food = item.name|lower %}
+
+        <article class="food-card">
+
+            <div class="food-art">
+
+                {% if 'burger' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'pizza' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'biryani' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'sandwich' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'fries' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'paneer' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'manchurian' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'noodles' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'pasta' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'dosa' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% elif 'cake' in food %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="{{ item.name }}" loading="lazy">
+
+                {% else %}
+                    <img class="food-image" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="{{ item.name }}" loading="lazy">
+                {% endif %}
+
+                <span class="food-category">{{ item.category }}</span>
+            </div>
+
+            <div class="food-info">
+
+                <p class="eyebrow">{{ item.category }}</p>
+
+                <h3>{{ item.name }}</h3>
+
+                <p class="muted food-description">
+                    {{ item.description }}
+                </p>
+
+                <div class="food-bottom">
+
+                    <div class="food-price">
+                        <small>PRICE</small>
+                        <strong>₹{{ '%.2f'|format(item.price) }}</strong>
+                    </div>
+
+                    <form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}">
+                        <button class="small-button" type="submit">
+                            + Add
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </article>
+
+        {% else %}
+        <div class="empty-menu">
+            <div>🍽️</div>
+            <h3>Menu Coming Soon!</h3>
+            <p class="muted">
+                We are preparing something delicious for you.
+            </p>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}
