@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">GOOD FOOD · GREAT MOOD</p>
+    <h1>Your cravings.<br><em>Our delivery.</em></h1>
+    <p class="muted">Order your favourites from ALL IN ONE, Kagal.</p>
+    <a class="button" href="#menu">Explore Menu</a>
+  </div>
+  <div class="hero-mark">A<span>+</span>I</div>
+</section>
+<section id="menu">
+  <div class="section-head"><div><p class="eyebrow">MADE WITH CARE</p><h2>Our Menu</h2></div><span class="muted">{{ items|length }} items</span></div>
+  <div class="food-grid">
+    {% for item in items %}
+    <article class="food-card">
+      <div class="food-art"><span>{{ item.category }}</span><b>{{ item.name[:1] }}</b></div>
+      <div class="food-info">
+        <p class="eyebrow">{{ item.category }}</p><h3>{{ item.name }}</h3>
+        <p class="muted">{{ item.description }}</p>
+        <div class="food-bottom"><strong>₹{{ '%.2f'|format(item.price) }}</strong>
+          <form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}"><button class="small-button">Add +</button></form>
+        </div>
+      </div>
+    </article>
+    {% else %}<p>No menu items available yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

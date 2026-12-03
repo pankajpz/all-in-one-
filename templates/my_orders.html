@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}My Orders | ALL IN ONE{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">ORDER HISTORY</p><h1>My orders</h1></section>
+{% for o in orders %}<div class="panel order-card"><div><b>Order #{{ o.id }}</b><p class="muted">{{ o.created_at }}</p><p>{{ o.address }}</p></div><div><strong>₹{{ '%.2f'|format(o.total) }}</strong><p class="status">{{ o.status }}</p></div></div>{% else %}<div class="panel">No orders yet. <a href="{{ url_for('home') }}">Browse menu</a>.</div>{% endfor %}{% endblock %}

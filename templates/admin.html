@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard | ALL IN ONE{% endblock %}
+{% block content %}
+<section class="page-head admin-head"><div><p class="eyebrow">ALL IN ONE · KAGAL</p><h1>Admin dashboard</h1></div><a href="{{ url_for('admin_logout') }}" class="outline-button">Admin logout</a></section>
+<div class="stats"><div class="stat"><span>Total orders</span><b>{{ orders|length }}</b></div><div class="stat"><span>Customers</span><b>{{ customers|length }}</b></div><div class="stat"><span>Menu items</span><b>{{ items|length }}</b></div></div>
+<section class="admin-section"><h2>Incoming orders</h2>
+{% for o in orders %}
+<div class="panel admin-order">
+<div class="order-top"><b>Order #{{ o.id }} · {{ o.customer_name }}</b><strong>₹{{ '%.2f'|format(o.total) }}</strong></div>
+<p class="muted">{{ o.created_at }} · {{ o.phone }}</p>
+<ul class="order-items">{% for line in order_lines[o.id] %}<li>{{ line.item_name }} × {{ line.quantity }} — ₹{{ '%.2f'|format(line.price * line.quantity) }}</li>{% endfor %}</ul>
+<p>{{ o.address }}</p>
+{% if o.latitude and o.longitude %}<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ o.latitude }}&mlon={{ o.longitude }}#map=17/{{ o.latitude }}/{{ o.longitude }}">Open customer location on map ↗</a>{% else %}<span class="muted">No GPS location shared; use the written address.</span>{% endif %}
+<form method="post" action="{{ url_for('update_order_status', order_id=o.id) }}" class="status-form"><label>Order status<select name="status">{% for s in ['Pending','Accepted','Preparing','Out for Delivery','Delivered','Cancelled'] %}<option {% if o.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label><button class="small-button">Update</button></form>
+</div>
+{% else %}<div class="panel">No orders received yet.</div>{% endfor %}
+</section>
+<section class="admin-section"><h2>Manage menu</h2><form method="post" action="{{ url_for('add_menu_item') }}" class="panel add-menu"><label>Item name<input name="name" required></label><label>Description<input name="description"></label><label>Category<input name="category" placeholder="Fast Food"></label><label>Price (₹)<input name="price" type="number" min="1" step="0.01" required></label><button class="button">Add item</button></form>
+<div class="panel table-wrap"><table><tr><th>Item</th><th>Price</th><th>Availability</th><th>Action</th></tr>{% for item in items %}<tr><td>{{ item.name }}</td><td>₹{{ '%.2f'|format(item.price) }}</td><td>{{ 'Available' if item.available else 'Hidden' }}</td><td><form method="post" action="{{ url_for('toggle_menu_item', item_id=item.id) }}"><button class="outline-button">{{ 'Hide' if item.available else 'Show' }}</button></form></td></tr>{% endfor %}</table></div>
+</section>
+<section class="admin-section"><h2>Registered customers</h2><div class="panel table-wrap"><table><tr><th>Name</th><th>Phone</th><th>Email</th><th>Joined</th></tr>{% for c in customers %}<tr><td>{{ c.name }}</td><td>{{ c.phone }}</td><td>{{ c.email or '—' }}</td><td>{{ c.created_at }}</td></tr>{% else %}<tr><td colspan="4">No customers yet.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

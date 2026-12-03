@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Checkout | ALL IN ONE{% endblock %}
+{% block content %}<section class="form-wrap wide"><p class="eyebrow">ALMOST THERE</p><h1>Delivery details</h1>
+<form method="post" class="panel" id="checkout-form">
+<label>Customer name<input name="customer_name" value="{{ user.name }}" required></label>
+<label>Mobile number<input name="phone" value="{{ user.phone }}" required></label>
+<label>Full delivery address<textarea name="address" rows="3" required placeholder="House / building, street, area, Kagal"></textarea></label>
+<div class="location-box"><div><b>Delivery location</b><p class="muted">Allow location access to share your current GPS coordinates with the shop.</p></div><button type="button" class="outline-button" onclick="getLocation()">Use my current location</button></div>
+<p id="location-message" class="muted">GPS location is optional. You can still place an order using your written address.</p>
+<input type="hidden" name="latitude" id="latitude"><input type="hidden" name="longitude" id="longitude">
+<button class="button full">Place order (Cash on Delivery demo)</button>
+</form></section>
+<script>
+function getLocation() {
+  const msg = document.getElementById('location-message');
+  if (!navigator.geolocation) { msg.textContent = 'Location is not supported by this browser.'; return; }
+  msg.textContent = 'Requesting location permission...';
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      document.getElementById('latitude').value = p.coords.latitude;
+      document.getElementById('longitude').value = p.coords.longitude;
+      msg.textContent = 'Location added. Your coordinates will be shared with the shop for this order.';
+    },
+    () => { msg.textContent = 'Location not shared. Please enter your full delivery address.'; },
+    {enableHighAccuracy:true, timeout:10000}
+  );
+}
+</script>
+{% endblock %}

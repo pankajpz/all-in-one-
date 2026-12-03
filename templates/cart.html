@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Your Cart | ALL IN ONE{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">YOUR SELECTION</p><h1>Shopping cart</h1></section>
+{% if items %}<form method="post" action="{{ url_for('update_cart') }}" class="panel">
+{% for line in items %}<div class="cart-line"><div><b>{{ line.item.name }}</b><p class="muted">₹{{ '%.2f'|format(line.item.price) }} each</p></div><label class="qty">Qty<input type="number" min="0" max="20" name="qty_{{ line.item.id }}" value="{{ line.quantity }}"></label><strong>₹{{ '%.2f'|format(line.subtotal) }}</strong></div>{% endfor %}
+<div class="total-row"><span>Total</span><strong>₹{{ '%.2f'|format(total) }}</strong></div>
+<button class="outline-button">Update cart</button> <a class="button" href="{{ url_for('checkout') }}">Continue to checkout</a></form>
+{% else %}<div class="panel"><p>Your cart is empty.</p><a class="button" href="{{ url_for('home') }}">Browse menu</a></div>{% endif %}{% endblock %}

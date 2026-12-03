@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Register | ALL IN ONE{% endblock %}
+{% block content %}<section class="form-wrap"><p class="eyebrow">JOIN ALL IN ONE</p><h1>Create account</h1>
+<form method="post" class="panel">
+<label>Full name<input name="name" required maxlength="80"></label>
+<label>Mobile number<input name="phone" required maxlength="20" inputmode="tel"></label>
+<label>Email (optional)<input name="email" type="email" maxlength="120"></label>
+<label>Password (minimum 8 characters)<input name="password" type="password" required minlength="8"></label>
+<button class="button full">Create Account</button></form><p class="muted">Already registered? <a href="{{ url_for('login') }}">Login</a></p></section>{% endblock %}
